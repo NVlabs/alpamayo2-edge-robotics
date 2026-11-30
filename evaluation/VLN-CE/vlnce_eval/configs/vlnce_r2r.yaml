@@ -1,0 +1,53 @@
+# @package _global_
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0 AND MIT
+# Portions of this file are ported from VLN-CE, https://github.com/jacobkrantz/VLN-CE,
+# Copyright (c) 2020 Jacob Krantz, Erik Wijmans, Arjun Majumdar, Dhruv Batra, Stefan Lee, under
+# the MIT License. THIRD_PARTY_NOTICES.md in evaluation/VLN-CE has the license text.
+#
+# Official VLN-CE R2R-CE task (habitat_extensions/config/vlnce_task.yaml of VLN-CE) on
+# habitat-lab 0.2.4: 0.25 m forward, 15 deg turns, actions stop / move_forward / turn_left /
+# turn_right (action space v0), sliding on, habitat's 1.5 m x 0.1 m body (the body the MP3D
+# navmeshes are baked for). The official RGB sensor is 224x224 HFOV 90 at 1.25 m.
+# vlnce_eval.habitat_port.config.build_config sets what is not written here: the step cap,
+# the 3.0 m success radius on success / oracle_success / ndtw, the camera, the split
+# (dataset and ndtw ground truth together) and absolute data paths under the data root.
+# Measurement order satisfies habitat's dependency check: success and spl after
+# distance_to_goal, the oracle measures after distance_to_goal, sdtw after ndtw and success.
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/task: vln_r2r
+  - /habitat/task/measurements:
+      - path_length
+      - oracle_navigation_error
+      - oracle_success
+      - ndtw
+      - sdtw
+      - steps_taken
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: rgb_agent
+  - /habitat/dataset: r2r_vlnce_dataset_config_schema
+  - _self_
+
+habitat:
+  environment:
+    iterator_options:
+      cycle: False
+      shuffle: False
+      group_by_scene: True
+      max_scene_repeat_steps: -1
+  simulator:
+    action_space_config: v0
+    forward_step_size: 0.25
+    turn_angle: 15
+    agents:
+      main_agent:
+        height: 1.5
+        radius: 0.1
+    habitat_sim_v0:
+      allow_sliding: True
+  task:
+    measurements:
+      distance_to_goal:
+        distance_to: POINT
+      ndtw:
+        fdtw: True

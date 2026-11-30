@@ -1,0 +1,56 @@
+# @package _global_
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0 AND MIT
+# Portions of this file are ported from VLN-CE, https://github.com/jacobkrantz/VLN-CE,
+# Copyright (c) 2020 Jacob Krantz, Erik Wijmans, Arjun Majumdar, Dhruv Batra, Stefan Lee, under
+# the MIT License. THIRD_PARTY_NOTICES.md in evaluation/VLN-CE has the license text.
+#
+# RxR-CE English episodes (same official files, guide role, en-US + en-IN) scored with the
+# R2R-CE body and action set that the published monocular baselines use on RxR: 1.5 m x 0.1 m
+# body on the baked navmesh, sliding on, 0.25 m forward, 15 deg turns, action space v0 (no
+# camera tilt). This is the variant comparable with those numbers, not the official RxR-CE
+# protocol. On this body 99 of the 3,669 val_unseen goals (scene
+# oLBMNvg9in8) have no navmesh path: distance_to_goal is inf and habitat's spl is NaN there;
+# VlnceEnv.metrics flags them (ne_unreachable) and reports spl 0.
+# build_config sets the step cap, the 3.0 m success radius, the camera, the split
+# and the absolute data paths (vlnce_r2r.yaml has the details).
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/task: vln_r2r
+  - /habitat/task/measurements:
+      - path_length
+      - oracle_navigation_error
+      - oracle_success
+      - ndtw
+      - sdtw
+      - steps_taken
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: rgb_agent
+  - /habitat/dataset: rxr_vlnce_dataset_config_schema
+  - _self_
+
+habitat:
+  environment:
+    iterator_options:
+      cycle: False
+      shuffle: False
+      group_by_scene: True
+      max_scene_repeat_steps: -1
+  simulator:
+    action_space_config: v0
+    forward_step_size: 0.25
+    turn_angle: 15
+    agents:
+      main_agent:
+        height: 1.5
+        radius: 0.1
+    habitat_sim_v0:
+      allow_sliding: True
+  task:
+    measurements:
+      distance_to_goal:
+        distance_to: POINT
+      ndtw:
+        fdtw: True
+  dataset:
+    roles: [guide]
+    languages: [en-US, en-IN]

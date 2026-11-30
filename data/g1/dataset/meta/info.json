@@ -1,0 +1,124 @@
+{
+    "codebase_version": "v3.0",
+    "fps": 2,
+    "features": {
+        "observation.state": {
+            "dtype": "float32",
+            "shape": [
+                7
+            ],
+            "names": [
+                "x",
+                "y",
+                "z",
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+            ]
+        },
+        "observation.camera_pose": {
+            "dtype": "float32",
+            "shape": [
+                7
+            ],
+            "names": [
+                "x",
+                "y",
+                "z",
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+            ]
+        },
+        "action": {
+            "dtype": "float32",
+            "shape": [
+                24
+            ],
+            "names": [
+                "waypoint_1_forward_m",
+                "waypoint_1_left_m",
+                "waypoint_1_yaw_rad",
+                "waypoint_2_forward_m",
+                "waypoint_2_left_m",
+                "waypoint_2_yaw_rad",
+                "waypoint_3_forward_m",
+                "waypoint_3_left_m",
+                "waypoint_3_yaw_rad",
+                "waypoint_4_forward_m",
+                "waypoint_4_left_m",
+                "waypoint_4_yaw_rad",
+                "waypoint_5_forward_m",
+                "waypoint_5_left_m",
+                "waypoint_5_yaw_rad",
+                "waypoint_6_forward_m",
+                "waypoint_6_left_m",
+                "waypoint_6_yaw_rad",
+                "waypoint_7_forward_m",
+                "waypoint_7_left_m",
+                "waypoint_7_yaw_rad",
+                "waypoint_8_forward_m",
+                "waypoint_8_left_m",
+                "waypoint_8_yaw_rad"
+            ]
+        },
+        "stop": {
+            "dtype": "bool",
+            "shape": [
+                1
+            ],
+            "names": [
+                "stop"
+            ]
+        },
+        "timestamp": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "frame_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "episode_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "task_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        }
+    },
+    "total_episodes": 1992,
+    "total_frames": 83974,
+    "total_tasks": 1966,
+    "chunks_size": 1000,
+    "data_files_size_in_mb": 100,
+    "video_files_size_in_mb": 200,
+    "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+    "video_path": null,
+    "robot_type": "unitree_g1",
+    "splits": {
+        "train": "0:1992"
+    }
+}

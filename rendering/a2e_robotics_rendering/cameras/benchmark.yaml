@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# The camera of the evaluation's benchmark mode, which is the one the policy is trained with:
+# a level view from 0.88 m above the ground point of the body, turning with the body.
+
+name: benchmark
+width: 720
+height: 720
+hfov_deg: 120.0
+mount:
+  type: body
+  height_m: 0.88
+  pitch_down_deg: 0.0

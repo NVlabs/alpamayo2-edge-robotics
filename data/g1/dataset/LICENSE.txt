@@ -1,0 +1,68 @@
+Alpamayo 2 Edge for Robotics G1 Navigation — dataset license
+
+This dataset is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0).
+SPDX identifier: CC-BY-NC-SA-4.0
+License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+
+The dataset contains no images and no scene files. It contains the names of
+Matterport3D scenes, poses expressed in the coordinate frames of those scenes,
+and navigation instructions from the sources listed below. This license does
+not replace or waive the terms of those sources, which continue to apply:
+
+- Matterport3D, and data derived from it: the Matterport3D Terms of Use, which
+  allow non-commercial academic use only.
+  https://niessner.github.io/Matterport/
+  https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf
+- Room-to-Room, in the episode files of VLN-CE: the Matterport3D Terms of Use
+  and CC BY-NC-SA 3.0 US.
+  https://github.com/peteanderson80/Matterport3DSimulator#license
+  https://github.com/jacobkrantz/VLN-CE#license
+  https://creativecommons.org/licenses/by-nc-sa/3.0/us/
+  In this dataset, 14 instructions are rewordings of Room-to-Room instructions,
+  made by the authors of this dataset. The other Room-to-Room instructions are
+  the text of the annotation without the white space at its ends.
+- Fine-Grained R2R: the repository carries the MIT License, reproduced below.
+  It states that the copyright resides with the authors of its paper and that
+  the dataset is built upon Room-to-Room, whose terms above apply to it as
+  well.
+  https://github.com/YicongHong/Fine-Grained-R2R/blob/master/LICENSE
+  https://github.com/YicongHong/Fine-Grained-R2R#fine-grained-r2r
+  The Fine-Grained R2R instructions are the words of consecutive
+  sub-instructions of one instruction, joined by spaces; commas were added
+  between sub-instructions in 256 episodes.
+- Room-Across-Room annotations: CC BY 4.0, with the Matterport3D Terms of Use
+  retained.
+  https://github.com/google-research-datasets/RxR/blob/main/LICENSE
+  https://github.com/google-research-datasets/RxR#license
+  In this dataset, 101 instructions are rewordings of Room-Across-Room
+  instructions, made by the authors of this dataset. The other
+  Room-Across-Room instructions are the text of the annotation without the
+  white space at its ends.
+
+--------------------------------------------------------------------------------
+Third-party notice: Fine-Grained R2R
+https://github.com/YicongHong/Fine-Grained-R2R
+
+The MIT License (MIT)
+
+Copyright (c) 2021 Yicong Hong, Cristian Rodriguez-Opazo, Qi Wu, Stephen Gould
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

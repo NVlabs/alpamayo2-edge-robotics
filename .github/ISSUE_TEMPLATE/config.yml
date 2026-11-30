@@ -1,0 +1,7 @@
+# GitHub Issues is reserved for code-level bugs, documentation
+# requests, and feature requests. Security reporting is handled by the repo's
+# SECURITY.md — GitHub adds its own "Report a security vulnerability" link
+# automatically, so we do NOT ship one here (avoids a duplicate security entry
+# in the chooser).
+
+blank_issues_enabled: false

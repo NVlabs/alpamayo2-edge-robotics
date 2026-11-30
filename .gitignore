@@ -1,0 +1,21 @@
+.venv/
+.work/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+example_poses/
+outputs/
+
+# Runtime assets prepared by data/g1/setup.sh.
+evaluation/VLN-CE/third_party/sonic/
+evaluation/VLN-CE/assets/unitree_ros/
+evaluation/VLN-CE/assets/g1_collision/
+data/downloads/
+data/scene_datasets/
+data/datasets/
+data/sonic_weights/

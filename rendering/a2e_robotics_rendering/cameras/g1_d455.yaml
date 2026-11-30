@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# The camera of the evaluation's G1 mode: an Intel RealSense D455 on top of the Unitree G1's
+# head, fixed to torso_link and looking forward and down. With the robot standing upright it is
+# 1.32 m above the ground and looks 24.5 degrees below the horizon.
+#
+# Frames
+#   torso_link    the G1 link above the waist: x forward, y left, z up.
+#   camera frame  x to the right of the image, y up the image, looking along -z.
+#
+# The mount is the hand-eye calibration in
+# evaluation/VLN-CE/vlnce_eval/configs/cameras/g1_d455.yaml. That file gives the rotation of the
+# OpenCV optical frame (y down the image, looking along +z); the rotation here is the same
+# camera in the camera frame above, which is the optical frame turned half a turn about x.
+#
+# The calibrated field of view of the 1280 x 720 colour stream is 89.7 degrees. The evaluation
+# renders a whole number of degrees, 90, and so does this camera.
+
+name: g1_d455
+width: 1280
+height: 720
+hfov_deg: 90.0
+mount:
+  type: link
+  link: torso_link
+  # Camera centre in torso_link, metres.
+  position: [0.08346315587983519, -0.02746508485770221, 0.4801694562126533]
+  # Unit quaternion x, y, z, w from the camera frame to torso_link.
+  rotation:
+    - 0.37559117372619105
+    - -0.389493313967174
+    - -0.5950675823404868
+    - 0.5942396831593283

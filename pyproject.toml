@@ -1,0 +1,57 @@
+[project]
+name = "alpamayo2-edge-robotics"
+version = "0.1.0"
+description = "PyTorch inference for Alpamayo 2 Edge for Robotics"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "transformers==5.17.0",
+  "accelerate>=1.12.0",
+  "huggingface-hub>=1.0,<2",
+  "safetensors>=0.8.0",
+  "numpy>=2.0",
+  "pillow>=11.0",
+]
+
+[project.optional-dependencies]
+flash = ["flash-attn==2.8.3"]
+notebook = [
+  "ipykernel>=6.29",
+  "ipywidgets>=8.1",
+  "jupyterlab>=4.4",
+  "matplotlib>=3.9",
+  "nbclient>=0.10",
+  "nbformat>=5.10",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alpamayo2_edge_robotics"]
+
+[tool.uv.sources]
+flash-attn = { url = "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = ["-p", "no:cacheprovider"]
+markers = ["gpu: needs a CUDA device and a released checkpoint"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+split-on-trailing-comma = false

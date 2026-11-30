@@ -1,0 +1,45 @@
+# Installs vlnce_eval. The `habitat` extra is the simulator side: the runner and the measures.
+# habitat-sim has no Linux wheel on PyPI, so environment.yml installs it with conda first; see
+# "Setup" in README.md. The `g1` extra runs the walking body: its gait planner and, with
+# physics, its tracker and MuJoCo. The `test` extra adds pytest for the two test files in
+# tests/, which run on the simulator side; see "Tests" in README.md.
+# The simulator side also imports a2e_robotics_rendering, the rendering library of this
+# repository. It is not on PyPI and so is not declared here: install it from ../../rendering.
+
+[project]
+name = "vlnce-eval"
+version = "0.1.0"
+description = "R2R-CE and RxR-CE evaluation of waypoint navigation policies in Habitat"
+readme = "README.md"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+habitat = [
+  "habitat-lab @ git+https://github.com/facebookresearch/habitat-lab.git@v0.2.4#subdirectory=habitat-lab",
+  "attrs",
+  "fastdtw==0.3.4",
+  "hydra-core",
+  "numpy==1.23.5",
+  "omegaconf",
+]
+g1 = ["mujoco==3.3.7", "onnxruntime==1.19.2", "pyyaml"]
+metrics = ["scipy", "trimesh==4.11.1"]
+test = ["pytest"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["vlnce_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-p", "no:cacheprovider"]

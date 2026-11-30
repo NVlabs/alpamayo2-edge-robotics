@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# The camera of G1 mode: an Intel RealSense D455 on top of the Unitree G1's head, looking
+# forward and down. The simulator renders its colour stream from this pose as the robot walks.
+#
+# Frames
+#   torso_link     the G1 link above the waist: x forward, y left, z up.
+#   optical frame  the OpenCV camera frame: z along the view, x to the right of the image,
+#                  y down the image.
+#
+# `mount` places the optical frame in torso_link. With the robot standing upright the camera
+# is 1.32 m above the ground and 0.08 m ahead of the pelvis, and looks 24.5 degrees below the
+# horizon. The pose was measured on the robot by hand-eye calibration.
+#
+# This is not the camera of benchmark mode, which is the one the policy is trained with:
+# 720 x 720, 120 degrees wide, 0.88 m above the ground and level. The D455 is narrower, higher
+# and tilted down, so G1 mode shows the policy a different view as well as a different motion.
+
+camera: Intel RealSense D455, colour stream
+
+image:
+  width: 1280
+  height: 720
+
+# Pinhole intrinsics of the 1280 x 720 colour stream, in pixels: a horizontal field of view of
+# 89.7 degrees. The simulator renders an ideal pinhole with the principal point at the image
+# centre and a whole number of degrees, 90; lens distortion is not modelled.
+intrinsics:
+  fx: 643.6962890625
+  fy: 642.4364013671875
+  cx: 648.2098999023438
+  cy: 364.5145568847656
+
+mount:
+  link: torso_link
+  # Camera centre in torso_link, metres.
+  position: [0.08346315587983519, -0.02746508485770221, 0.4801694562126533]
+  # Rotation from the optical frame to torso_link: the columns are the optical x, y and z axes
+  # written in torso_link.
+  rotation:
+    - [-0.011620938355366619, -0.414645041273927, 0.9099090303644009]
+    - [-0.9998060450796659, -0.009651685332860978, -0.017167329215476628]
+    - [0.015900503573720255, -0.9099320495054445, -0.4144524571877012]

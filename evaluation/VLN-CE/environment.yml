@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Habitat interpreter of the VLN-CE evaluation. Create it, then install this package into it:
+#   conda env create -f environment.yml
+#   conda activate vlnce-eval
+#   pip install -e ".[habitat]"
+#   pip install -e ../../rendering
+name: vlnce-eval
+channels:
+  - conda-forge
+  - aihabitat
+dependencies:
+  - python=3.9
+  - habitat-sim=0.2.4
+  - withbullet
+  - headless
+  - numpy=1.23.5
+  - pip
