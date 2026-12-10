@@ -5,3 +5,8 @@
 # in the chooser).
 
 blank_issues_enabled: false
+
+contact_links:
+  - name: Alpamayo NVIDIA Developer Forum
+    url: https://forums.developer.nvidia.com/c/autonomous-vehicles/alpamayo/766
+    about: Ask usage questions and discuss Alpamayo Robotics.

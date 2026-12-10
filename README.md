@@ -533,6 +533,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, and pull r
 
 ## Support
 
+📣 **Usage questions and discussion**: Please join us on the [Alpamayo NVIDIA Developer Forum](https://forums.developer.nvidia.com/c/autonomous-vehicles/alpamayo/766).
+
 🐛 **Code-level bugs, documentation issues, and feature requests**: file a [GitHub issue](../../issues/new/choose) using the appropriate template (Bug report, Documentation request, or Feature request). The relevant NVIDIA responder is auto-assigned via the `assignees:` field on the template.
 
 🚨 **Security vulnerabilities**: follow [SECURITY.md](SECURITY.md) to report them privately to NVIDIA. Do not report vulnerabilities in public issues, discussions, or pull requests.
