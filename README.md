@@ -308,6 +308,8 @@ place of or on top of them. Besides the model directory it takes:
   shows how the evaluation turns waypoints into steps.
 - Frames may have any resolution. Each is resized, keeping its aspect ratio, to at most 256
   visual tokens of 32 × 32 pixels. With more than four frames, older ones get fewer.
+- Give the model the frames of one front-facing camera. Every result we report was measured
+  this way, and it is the input we recommend.
 - `predict` returns a `float32` array of shape `[8, 3]`. Each row is
   `[forward_m, left_m, yaw_rad]` in the body frame of the current frame: x forward, y left,
   yaw positive to the left.
